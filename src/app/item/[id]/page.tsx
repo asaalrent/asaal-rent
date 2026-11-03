@@ -189,6 +189,40 @@ setBookedDates(dates);
     setLoading(false);
   }
 
+  async function shareItem() {
+  if (!item) return;
+
+  const shareUrl = window.location.href;
+
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: `${item.title} | AsaalRent`,
+        text: `Check out ${item.title} on AsaalRent! Price: ₹${item.price}/day`,
+        url: shareUrl,
+      });
+
+      return;
+    }
+
+    if (!navigator.clipboard?.writeText) {
+      throw new Error("Clipboard not available");
+    }
+
+    await navigator.clipboard.writeText(shareUrl);
+    alert("Item link copied successfully!");
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      error.name === "AbortError"
+    ) {
+      return;
+    }
+
+    window.prompt("Copy this item link:", shareUrl);
+  }
+}
+
   async function bookNow() {
     const {
       data: { user },
@@ -664,6 +698,25 @@ if (existingConversation) {
             >
               ❤
             </button>
+
+            <button
+  type="button"
+  onClick={shareItem}
+  title="Share Item"
+  aria-label="Share Item"
+  style={{
+    width: "70px",
+    background: "#7c3aed",
+    border: "2px solid #7c3aed",
+    color: "#fff",
+    borderRadius: "12px",
+    cursor: "pointer",
+    fontSize: "24px",
+    transition: "0.2s",
+  }}
+>
+  📤
+</button>
           </div>
         </div>
       </div>

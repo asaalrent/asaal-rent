@@ -975,29 +975,7 @@ await loadMessages();
       </div>
     )}
 
-    {showDate && (
-  <div
-    style={{
-      display: "flex",
-      justifyContent: "center",
-      margin: "16px 0",
-    }}
-  >
     
-        <span
-          style={{
-            background: "#e5e7eb",
-            padding: "6px 14px",
-            borderRadius: "20px",
-            fontSize: "13px",
-            color: "#555",
-            fontWeight: "bold",
-          }}
-        >
-          {dateLabel}
-        </span>
-      </div>
-    )}
 
     <div
       key={msg.id}
